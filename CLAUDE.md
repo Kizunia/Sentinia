@@ -2,21 +2,39 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Status: pre-scaffolding
+## Status: pre-scaffolding (docs baseline done)
 
-As of this writing the repo contains only `docs/context.md` — the full project
-design. **No code, build system, or tests exist yet.** The stack decisions,
-directory layout, and algorithms below are the *plan*; scaffolding them is the
-first work item. Do not assume any file in §6 of `docs/context.md` exists until
-you have verified it.
+The repo currently contains **documentation only** — the structured spec under
+`docs/` plus this file and the top-level `README.md`. **No code, build system, or
+tests exist yet.** The stack decisions, directory layout, and algorithms below
+are the *plan*; scaffolding them is the first work item. Do not assume any file
+in the repository structure exists until you have verified it. See
+`docs/project/05-status-and-roadmap.md` for the authoritative what-exists-vs-
+planned list.
 
 ## Source of truth
 
-**`docs/context.md` is the authoritative project spec — read it fully before
-making changes.** It defines the four lanes, the seven planes, the fixed tech
-stack, the frozen data contracts, the safety invariants, latency budgets, the
-evaluation plan, and build order/ownership. This CLAUDE.md is a pointer and a
-digest, not a replacement. When the two conflict, `docs/context.md` wins.
+**The `docs/` tree is the authoritative, living project spec — start at
+[`docs/README.md`](docs/README.md) and read the relevant pages before making
+changes.** It is organized by topic:
+
+- `docs/project/` — problem, solution, scope, glossary, status/roadmap
+- `docs/architecture/` — planes/lanes, request lifecycle, low-level design, latency, ADRs
+- `docs/engineering/` — project structure, modular-architecture rules, frozen contracts, safety invariants, git workflow, testing, config
+- `docs/fastapi/` — the OpenAI-compatible proxy, streaming, sessions, errors
+- `docs/ml/` — local model host, router, probes, calibration, sweep/rewriter, red-team
+- `docs/storage/` — encryption, vault, ledger, schema
+- `docs/research/` — threat model, related work, evaluation plan, publication strategy
+- `docs/team/` — onboarding, ownership map, learning path
+
+Docs are living documents: **if you change behaviour, update the doc in the same
+PR; if a doc contradicts the code, the doc is a bug.** Significant design changes
+require an ADR in `docs/architecture/adr/`.
+
+`docs/context.md` is now a **redirect stub** (the old monolith split into the
+tree) — follow its links, don't treat it as the spec. This CLAUDE.md is a pointer
+and a digest, not a replacement. When this file and a `docs/` page conflict, the
+`docs/` page wins.
 
 ## What Sentinia is
 
@@ -37,7 +55,8 @@ Explain suggested changes so the owner implements them.
 ## Architecture rules that constrain every change
 
 These are load-bearing. Violating them is a correctness bug, not a style nit.
-Full detail in `docs/context.md` §6–§7.
+Full detail in `docs/engineering/00-project-structure.md` and
+`docs/engineering/03-safety-invariants.md`.
 
 - **Dependency direction (to be CI-enforced with import-linter):**
   `client → pipelines → services → interfaces → implementations → external libs`.
@@ -66,7 +85,7 @@ Full detail in `docs/context.md` §6–§7.
   there are API changes requiring team review — do not edit casually to silence
   a downstream type error.
 
-## Tech stack (fixed — do not substitute without an ADR in `docs/adr/`)
+## Tech stack (fixed — do not substitute without an ADR in `docs/architecture/adr/`)
 
 - Python 3.11, FastAPI + Uvicorn, LangGraph for the request state machine
 - Local model: Qwen2.5-3B-Instruct Q4_K_M on llama.cpp `llama-server`
@@ -77,7 +96,7 @@ Full detail in `docs/context.md` §6–§7.
 - Storage: SQLite + SQLCipher; keys in OS keyring (`keyring` lib)
 - Re-hydration: `pyahocorasick` streaming automaton with overlap buffer
 - Providers: OpenAI, Gemini, Groq, Anthropic behind `BaseCloudProvider`
-- Hardware target: RTX 3050 6GB (VRAM budget ~3.6G — see §5)
+- Hardware target: RTX 3050 6GB (VRAM budget ~3.6G — see `docs/ml/00-local-model-host.md`)
 
 ## Conventions
 
@@ -92,12 +111,14 @@ Full detail in `docs/context.md` §6–§7.
   interface, or an ADR first.
 - **Naming:** the project is **Sentinia** in all new code, docs, and configs.
   Legacy `sentinel` / `SENTINEL v2` names appear in older docs — migrate on touch.
-  (CLI rename `sentinelctl` → `sentiniactl` is pending.)
+  The CLI is `sentiniactl` (the docs tree already uses this; legacy `sentinelctl`
+  may still appear in older notes — migrate on touch).
 
 ## Expected tooling (once scaffolded — verify before relying on these)
 
-Per `docs/context.md`, the intended dev commands are ruff (lint), black
-(format), pytest (tests, with the golden-set routing gate), and import-linter
-(dependency-direction gate). None are wired up yet; when you scaffold CI, these
-are the gates to add. Check `pyproject.toml` / CI config for the real invocations
-once they exist rather than guessing.
+Per `docs/engineering/05-testing.md` and `docs/engineering/04-git-workflow.md`,
+the intended dev commands are ruff (lint), black (format), pytest (tests, with
+the golden-set routing gate), and import-linter (dependency-direction gate).
+None are wired up yet; when you scaffold CI, these are the gates to add. Check
+`pyproject.toml` / CI config for the real invocations once they exist rather than
+guessing.

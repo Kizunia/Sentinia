@@ -1,0 +1,27 @@
+# Attribute generalization chains + conservative prevalence per level (-> bits).
+# bits(g) = -log2(prevalence / population). Numbers are rounded toward OVER-counting
+# bits (conservative — we would rather over-protect). See docs/storage/02-ledger.md.
+
+location:
+  chain: [continent, country, state, metro, neighborhood]
+  prevalence:
+    continent:    2200000000
+    country:      1400000000
+    state:         120000000
+    metro:           7000000
+    neighborhood:      50000
+
+health:
+  chain: [none, category, condition, specifics]
+  prevalence:
+    none:         1400000000
+    category:      200000000
+    condition:      20000000
+    specifics:       1000000
+
+employment:
+  chain: [sector, industry, employer]
+  prevalence:
+    sector:        300000000
+    industry:       40000000
+    employer:          500000

@@ -1,0 +1,43 @@
+# Sentinia configuration — the operator knob board (docs/engineering/06-configuration.md).
+# Because factories.py is config-driven, every ablation is a YAML edit, not a code
+# branch. Secrets (API keys) live in .env, never here.
+
+proxy:
+  host: 127.0.0.1
+  port: 8776
+
+provider:
+  default: mock              # mock | openai | gemini | groq | anthropic
+                             # 'mock' is keyless; real adapters are stubs in this scaffold.
+
+models:
+  llm_backend: mock          # mock | llamacpp
+  llamacpp_url: http://127.0.0.1:8080
+  router_onnx: null          # null -> Detector A (DeBERTa) disabled (scaffold)
+  gliner: null               # null -> Detector B (GLiNER) disabled (scaffold)
+
+router:
+  t_hard: 0.90               # severity above this -> LOCAL
+  t_med: 0.60                # value-dependent split: LOCAL vs ABSTRACT
+  fail_closed_on_timeout: true   # NEVER false (safety invariant #1)
+
+audit:
+  probes_enabled: true       # ablation switch
+  sweep_enabled: true        # ablation switch
+  distractors_k: 4
+  permutation_average_near_threshold: true
+
+ledger:
+  enabled: true              # ablation switch
+  budget_bits_per_provider: 20
+  decay_half_life_days: 180
+
+redteam:
+  enabled: false             # opt-in; needs its own API key
+  schedule_cron: "0 3 * * 0"
+  attackers: [openai_attacker, gemini_attacker]   # rotate >= 2
+
+runtime:
+  # Scaffold capability gate: only these lanes have working machinery. Anything else
+  # fails closed to LOCAL in the pipeline. Add 'decoy'/'abstract' as Phases 3/6 land.
+  enabled_lanes: [raw, local]

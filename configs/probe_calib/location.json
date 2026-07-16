@@ -1,0 +1,10 @@
+{
+  "attribute": "location",
+  "k": 4,
+  "null_baseline": 0.213,
+  "tau": 0.34,
+  "power_at_explicit": 0.94,
+  "n_calibration_samples": 240,
+  "pool_version": "locations-in-v3",
+  "model": "qwen2.5-3b-instruct-q4_k_m"
+}

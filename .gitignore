@@ -1,0 +1,41 @@
+# --- Python ---
+# NOTE: build-artifact dirs are ANCHORED with a leading slash so they only match
+# at the repo root — an unanchored `models/`/`data/`/`build/` would also ignore
+# `engine/models/` (source!) and any nested build dir.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environments ---
+.venv/
+venv/
+.env
+!.env.example
+
+# --- Secrets / keys (never commit) ---
+*.pem
+*.key
+
+# --- Local databases (encrypted stores live outside git) ---
+*.db
+*.db-wal
+*.db-shm
+/data/
+!/data/benchmark/         # the versioned mosaic benchmark is a paper artifact
+
+# --- ML model binaries (fetched separately; NOT engine/models/ source) ---
+/models/
+*.gguf
+*.onnx
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
