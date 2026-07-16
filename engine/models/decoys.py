@@ -14,16 +14,16 @@ class SurfaceForm(BaseModel):
     fuzzy matching (docs/fastapi/01-streaming.md)."""
 
     entity_id: str
-    form: str                                # real surface form,  e.g. "Pune's"
-    decoy_form: str                          # decoy surface form, e.g. "Nagpur's"
+    form: str  # real surface form,  e.g. "Pune's"
+    decoy_form: str  # decoy surface form, e.g. "Nagpur's"
 
 
 class DecoyMapping(BaseModel):
     """A real<->decoy mapping for one entity, deterministic per user+entity."""
 
-    entity_id: str                           # sha256(normalized_value || label)
+    entity_id: str  # sha256(normalized_value || label)
     label: str
-    real_value: str                          # ENCRYPTED COLUMN at rest
+    real_value: str  # ENCRYPTED COLUMN at rest
     decoy_value: str
     constraints: dict[str, str] = Field(default_factory=dict)
     surface_forms: list[SurfaceForm] = Field(default_factory=list)

@@ -27,16 +27,16 @@ class ProviderConfig(BaseModel):
 
 
 class ModelsConfig(BaseModel):
-    llm_backend: str = "mock"                        # mock | llamacpp
+    llm_backend: str = "mock"  # mock | llamacpp
     llamacpp_url: str = "http://127.0.0.1:8080"
-    router_onnx: str | None = None                   # null -> Detector A disabled
-    gliner: str | None = None                        # null -> Detector B disabled
+    router_onnx: str | None = None  # null -> Detector A disabled
+    gliner: str | None = None  # null -> Detector B disabled
 
 
 class RouterConfig(BaseModel):
     t_hard: float = 0.90
     t_med: float = 0.60
-    fail_closed_on_timeout: bool = True              # NEVER false (invariant #1)
+    fail_closed_on_timeout: bool = True  # NEVER false (invariant #1)
 
 
 class AuditConfig(BaseModel):

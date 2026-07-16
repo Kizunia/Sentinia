@@ -9,9 +9,10 @@ so this module imports fine without it; the scaffold default backend is the mock
 from __future__ import annotations
 
 from engine.exceptions.errors import BackendError
+from engine.interfaces.llm_backend import BaseLLMBackend
 
 
-class LlamaCppBackend:
+class LlamaCppBackend(BaseLLMBackend):
     """Implements ``BaseLLMBackend`` against a resident llama-server."""
 
     name = "llamacpp"

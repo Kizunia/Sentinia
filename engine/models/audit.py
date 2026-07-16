@@ -13,8 +13,8 @@ class ProbeResult(BaseModel):
 
     attribute: str
     p_true: float = Field(ge=0.0, le=1.0)
-    margin: float                            # p_true - 1/(k+1); distance above chance
-    rank: int = Field(ge=1)                  # rank of the true value among candidates
+    margin: float  # p_true - 1/(k+1); distance above chance
+    rank: int = Field(ge=1)  # rank of the true value among candidates
     flagged: bool
 
 

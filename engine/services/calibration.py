@@ -8,7 +8,6 @@ different model/pool — a default tau ships a broken speedometer (docs/ml/03).
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -23,9 +22,9 @@ class Calibration(BaseModel):
 
     attribute: str
     k: int
-    null_baseline: float          # measured chance level (not the theoretical 1/(k+1))
-    tau: float                    # per-attribute flag threshold
-    power_at_explicit: float      # p(true) when the value is explicitly stated (>0.9)
+    null_baseline: float  # measured chance level (not the theoretical 1/(k+1))
+    tau: float  # per-attribute flag threshold
+    power_at_explicit: float  # p(true) when the value is explicitly stated (>0.9)
     n_calibration_samples: int
     pool_version: str
     model: str

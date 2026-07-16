@@ -18,7 +18,7 @@ __all__ = [
     "BaseCloudProvider",
     "BaseDecoyGenerator",
     "BaseDetector",
+    "BaseEncryptedStore",
     "BaseLLMBackend",
     "BaseProber",
-    "BaseEncryptedStore",
 ]

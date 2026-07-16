@@ -30,7 +30,7 @@ def cmd_status(_args: argparse.Namespace) -> None:
         print(f"  provider : {engine.provider.name}")
         print(f"  backend  : {engine.backend.name}")
         print(f"  detectors: {', '.join(d.name for d in engine.detectors)}")
-        print(f"  lanes    : {', '.join(sorted(l.value for l in engine.enabled_lanes))}")
+        print(f"  lanes    : {', '.join(sorted(lane.value for lane in engine.enabled_lanes))}")
         print(f"  probers  : {len(engine.probers)}  sweep: {engine.sweep is not None}")
     finally:
         engine.close()
@@ -45,10 +45,14 @@ def cmd_ledger(_args: argparse.Namespace) -> None:
     engine = _engine()
     try:
         budget = ledger.read_budget(engine.store, engine.provider.name, engine.config.ledger)
-        print(f"{budget.provider}: {budget.bits_total:.2f} / {budget.budget_bits:.0f} bits "
-              f"({budget.remaining_bits:.2f} remaining)")
-        print("note: the CLI uses a fresh in-memory store; query the running proxy at "
-              "GET /sentinia/ledger for live totals.")
+        print(
+            f"{budget.provider}: {budget.bits_total:.2f} / {budget.budget_bits:.0f} bits "
+            f"({budget.remaining_bits:.2f} remaining)"
+        )
+        print(
+            "note: the CLI uses a fresh in-memory store; query the running proxy at "
+            "GET /sentinia/ledger for live totals."
+        )
     finally:
         engine.close()
 

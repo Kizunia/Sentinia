@@ -43,20 +43,20 @@ class TurnContext(BaseModel):
     """All state for a single user turn as it flows through the pipeline."""
 
     session_id: str
-    provider: str                            # "mock" | "openai" | "gemini" | ...
-    raw_messages: list[Message]              # never leaves the process
+    provider: str  # "mock" | "openai" | "gemini" | ...
+    raw_messages: list[Message]  # never leaves the process
     entities: list[DetectedEntity] = Field(default_factory=list)
     lane: Lane | None = None
-    outbound_messages: list[Message] | None = None   # what actually crosses the wire
+    outbound_messages: list[Message] | None = None  # what actually crosses the wire
     audit: AuditVerdict | None = None
     bits_delta: float = 0.0
     trace: list[TraceEvent] = Field(default_factory=list)
 
     # --- pipeline extensions (optional, defaulted) ---
-    model: str = ""                          # client-requested model, forwarded at egress
-    evidence: FusedEvidence | None = None    # fused detector evidence -> route input
-    response: Message | None = None          # final assistant message to the client
-    turn: int = 0                            # per-session turn index (for the ledger)
+    model: str = ""  # client-requested model, forwarded at egress
+    evidence: FusedEvidence | None = None  # fused detector evidence -> route input
+    response: Message | None = None  # final assistant message to the client
+    turn: int = 0  # per-session turn index (for the ledger)
 
     def last_user_text(self) -> str:
         """The most recent user message's content, or ``""`` if none."""

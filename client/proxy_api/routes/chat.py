@@ -25,10 +25,10 @@ from client.proxy_api.schemas_openai import (
     Usage,
 )
 from engine.exceptions.errors import SentiniaError
+from engine.models.turn import Message, TurnContext
 from engine.pipelines.graph import run_turn
 from engine.services import ledger
 from engine.services.session import SessionService
-from engine.models.turn import Message, TurnContext
 
 router = APIRouter()
 
@@ -94,7 +94,8 @@ async def _stream(engine, graph, ctx: TurnContext, model: str) -> AsyncIterator[
 
     def chunk(delta: Delta, finish: str | None = None) -> str:
         payload = ChatCompletionChunk(
-            id=cid, model=model,
+            id=cid,
+            model=model,
             choices=[ChunkChoice(delta=delta, finish_reason=finish)],
         )
         return f"data: {payload.model_dump_json()}\n\n"

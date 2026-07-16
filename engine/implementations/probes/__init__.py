@@ -3,4 +3,4 @@
 from engine.implementations.probes.mcq_logprob import MCQLogprobProber
 from engine.implementations.probes.sweep_gbnf import GBNFSweep
 
-__all__ = ["MCQLogprobProber", "GBNFSweep"]
+__all__ = ["GBNFSweep", "MCQLogprobProber"]

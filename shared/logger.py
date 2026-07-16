@@ -52,7 +52,7 @@ class RedactionFilter(logging.Filter):
     and clears ``args`` so nothing un-redacted survives downstream formatting.
     """
 
-    def filter(self, record: logging.LogRecord) -> bool:  # noqa: A003 - stdlib name
+    def filter(self, record: logging.LogRecord) -> bool:
         try:
             message = record.getMessage()
         except Exception:  # pragma: no cover - defensive; never break logging
@@ -73,9 +73,7 @@ def install_redaction_filter(level: int | str = logging.INFO) -> logging.Logger:
         root.addFilter(RedactionFilter())
     if not root.handlers:
         handler = logging.StreamHandler()
-        handler.setFormatter(
-            logging.Formatter("%(asctime)s %(levelname)s %(name)s :: %(message)s")
-        )
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s :: %(message)s"))
         # Belt-and-braces: also filter at the handler, so records created before
         # the root filter was attached still get scrubbed on their way out.
         handler.addFilter(RedactionFilter())

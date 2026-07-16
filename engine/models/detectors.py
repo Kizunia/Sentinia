@@ -20,13 +20,14 @@ class DetectorOutput(BaseModel):
     FIRED by the router (fail-closed), never silently dropped.
     """
 
-    detector: str                            # "patterns" | "deberta" | "gliner"
+    detector: str  # "patterns" | "deberta" | "gliner"
     fired: bool = False
-    timed_out: bool = False
+    timed_out: bool = False  # -> treated as FIRED by routing
+    errored: bool = False  # -> treated as FIRED by routing
     severity: float = Field(default=0.0, ge=0.0, le=1.0)
-    labels: list[str] = Field(default_factory=list)          # sensitivity categories
+    labels: list[str] = Field(default_factory=list)  # sensitivity categories
     entities: list[DetectedEntity] = Field(default_factory=list)
-    credentials: bool = False                # credential/API-key-like content seen
+    credentials: bool = False  # credential/API-key-like content seen
     metrics: dict[str, float] = Field(default_factory=dict)
 
 
@@ -70,6 +71,6 @@ class FusedEvidence(BaseModel):
 class RoutingThresholds(BaseModel):
     """Lane thresholds, loaded from ``configs/sentinia.yaml`` (router.*)."""
 
-    t_hard: float = 0.90                     # severity above this -> LOCAL
-    t_med: float = 0.60                      # value-dependent split: LOCAL vs ABSTRACT
-    fail_closed_on_timeout: bool = True      # NEVER false (safety invariant #1)
+    t_hard: float = 0.90  # severity above this -> LOCAL
+    t_med: float = 0.60  # value-dependent split: LOCAL vs ABSTRACT
+    fail_closed_on_timeout: bool = True  # NEVER false (safety invariant #1)

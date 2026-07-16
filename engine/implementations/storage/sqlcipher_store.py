@@ -23,9 +23,7 @@ class SQLCipherStore(BaseEncryptedStore):
         try:
             import sqlcipher3  # noqa: F401  (lazy; only when configured)
         except ImportError as exc:  # pragma: no cover - optional extra
-            raise VaultError(
-                "SQLCipher unavailable: install the 'storage' extra."
-            ) from exc
+            raise VaultError("SQLCipher unavailable: install the 'storage' extra.") from exc
         self.db_path = db_path
         # TODO(B, Phase 3): open connection, PRAGMA key, apply schema.sql/migrations.
 

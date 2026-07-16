@@ -20,7 +20,7 @@ class DisclosureRecord(BaseModel):
     session_id: str
     turn: int
     attribute: str
-    granularity: str                         # node in the hierarchy, e.g. "metro"
+    granularity: str  # node in the hierarchy, e.g. "metro"
     bits: float
     source: DisclosureSource
 

@@ -16,6 +16,6 @@ class TraceEvent(BaseModel):
     evidence. Entity TYPES only, never raw values."""
 
     node: str
-    entity_types: list[str] = Field(default_factory=list)   # TYPES ONLY
+    entity_types: list[str] = Field(default_factory=list)  # TYPES ONLY
     metrics: dict[str, float] = Field(default_factory=dict)
     ts: float = Field(default_factory=time.time)

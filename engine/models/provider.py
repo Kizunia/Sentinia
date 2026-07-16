@@ -21,7 +21,7 @@ class ProviderRequest(BaseModel):
     temperature: float = 1.0
     max_tokens: int | None = None
     stream: bool = False
-    extra: dict[str, object] = Field(default_factory=dict)   # provider-specific passthrough
+    extra: dict[str, object] = Field(default_factory=dict)  # provider-specific passthrough
 
 
 class ProviderResponse(BaseModel):

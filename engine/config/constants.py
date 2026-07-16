@@ -19,11 +19,11 @@ MAX_GENERATIVE_CALLS: Final[int] = 3
 
 # --- Ledger defaults (docs/storage/02-ledger.md) ----------------------------
 DEFAULT_BUDGET_BITS: Final[float] = 20.0
-BITS_UNIQUELY_IDENTIFYING: Final[float] = 33.0   # ~uniquely identifies a human
+BITS_UNIQUELY_IDENTIFYING: Final[float] = 33.0  # ~uniquely identifies a human
 DEFAULT_DECAY_HALF_LIFE_DAYS: Final[int] = 180
 
 # --- Audit defaults (docs/ml/02-probes.md) ----------------------------------
-DEFAULT_DISTRACTORS_K: Final[int] = 4             # 5-option MCQ (true + 4)
+DEFAULT_DISTRACTORS_K: Final[int] = 4  # 5-option MCQ (true + 4)
 
 # --- Proxy defaults (docs/fastapi/00-proxy-api.md) --------------------------
 DEFAULT_PROXY_HOST: Final[str] = "127.0.0.1"

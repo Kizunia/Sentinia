@@ -28,5 +28,5 @@ class BaseEncryptedStore(ABC):
         """Return rows matching equality ``filters`` (all rows if none)."""
         raise NotImplementedError
 
-    def close(self) -> None:
-        """Release resources. Default no-op."""
+    def close(self) -> None:  # noqa: B027 - optional lifecycle hook, no-op by default
+        """Release resources. Default no-op (in-memory stores need nothing)."""

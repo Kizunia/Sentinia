@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import math
 
+from engine.interfaces.llm_backend import BaseLLMBackend
 
-class MockLLMBackend:
-    """Canned logprobs + canned generations. Implements ``BaseLLMBackend``."""
+
+class MockLLMBackend(BaseLLMBackend):
+    """Canned logprobs + canned generations."""
 
     name = "mock"
 
@@ -20,11 +22,9 @@ class MockLLMBackend:
         # "no signal" (p_true ~= 1/(k+1)), which is the correct placeholder default.
         letters = "ABCDE"[: max(2, min(5, top_k))]
         uniform = math.log(1.0 / len(letters))
-        return {letter: uniform for letter in letters}
+        return dict.fromkeys(letters, uniform)
 
-    async def generate(
-        self, prompt: str, grammar: str | None = None, max_tokens: int = 256
-    ) -> str:
+    async def generate(self, prompt: str, grammar: str | None = None, max_tokens: int = 256) -> str:
         if grammar is not None:
             # The sweep expects valid JSON; return an empty finding set.
             return '{"inferable": []}'

@@ -7,6 +7,9 @@ root_packages =
     client
     engine
     shared
+# Required because the forbidden contract names external packages (httpx, provider
+# SDKs, ML libs) that services/interfaces/models must never import.
+include_external_packages = True
 
 [importlinter:contract:layers]
 name = Dependencies point downward (client -> pipelines -> services -> interfaces)

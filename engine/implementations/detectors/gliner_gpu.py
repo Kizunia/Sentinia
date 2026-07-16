@@ -31,9 +31,7 @@ class GlinerDetector(BaseDetector):
         try:
             import gliner  # noqa: F401  (lazy; only when configured)
         except ImportError as exc:  # pragma: no cover - depends on optional extra
-            raise BackendError(
-                "GLiNER detector unavailable: install the 'ml' extra."
-            ) from exc
+            raise BackendError("GLiNER detector unavailable: install the 'ml' extra.") from exc
         self.model_name = model_name
         self.labels = labels
         # TODO(A/B, Phase 2): load GLiNER model onto GPU here.

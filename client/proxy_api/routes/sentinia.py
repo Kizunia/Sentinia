@@ -1,8 +1,8 @@
 """Sentinia-native surface under /sentinia/* — never pollutes the OpenAI surface.
 
-  GET /sentinia/ledger         — per-provider bit budgets
-  GET /sentinia/session/{id}   — lane/turn history, entity TYPES (never values)
-  WS  /sentinia/events         — live TraceEvent stream -> dashboard
+GET /sentinia/ledger         — per-provider bit budgets
+GET /sentinia/session/{id}   — lane/turn history, entity TYPES (never values)
+WS  /sentinia/events         — live TraceEvent stream -> dashboard
 """
 
 from __future__ import annotations

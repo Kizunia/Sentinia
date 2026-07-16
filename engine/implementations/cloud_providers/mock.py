@@ -17,12 +17,10 @@ class MockCloudProvider(BaseCloudProvider):
     name = "mock"
 
     def _answer(self, request: ProviderRequest) -> str:
-        last_user = next(
-            (m.content for m in reversed(request.messages) if m.role == "user"), ""
-        )
+        last_user = next((m.content for m in reversed(request.messages) if m.role == "user"), "")
         preview = (last_user[:160] + "…") if len(last_user) > 160 else last_user
         return (
-            f"[mock:{request.model}] Received your message: \"{preview}\". "
+            f'[mock:{request.model}] Received your message: "{preview}". '
             "This is a canned reply from the mock cloud provider — configure a real "
             "provider adapter to get an actual model response."
         )

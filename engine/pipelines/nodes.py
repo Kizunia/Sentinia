@@ -35,8 +35,9 @@ _log = get_logger("pipeline")
 Node = Callable[[TurnContext], dict[str, Any] | Awaitable[dict[str, Any]]]
 
 
-def _event(node: str, *, entity_types: list[str] | None = None,
-           metrics: dict[str, float] | None = None) -> TraceEvent:
+def _event(
+    node: str, *, entity_types: list[str] | None = None, metrics: dict[str, float] | None = None
+) -> TraceEvent:
     return TraceEvent(node=node, entity_types=entity_types or [], metrics=metrics or {})
 
 
@@ -74,46 +75,63 @@ def make_nodes(engine: Engine) -> dict[str, Node]:
         evidence = state.evidence or FusedEvidence()
         ideal = routing.route(evidence, engine.thresholds)
         lane = routing.downgrade_unavailable(ideal, engine.enabled_lanes)
-        events = [_event("route", entity_types=[lane.value],
-                         metrics={"severity": evidence.severity})]
+        events = [
+            _event("route", entity_types=[lane.value], metrics={"severity": evidence.severity})
+        ]
         if lane != ideal:
-            _log.info("lane %s unavailable -> downgraded to %s (fail-closed)",
-                      ideal.value, lane.value)
+            _log.info(
+                "lane %s unavailable -> downgraded to %s (fail-closed)", ideal.value, lane.value
+            )
             events.append(_event("lane_downgrade", entity_types=[ideal.value, lane.value]))
         return {"lane": lane, "trace": _trace(state, *events)}
 
     async def local_answer_node(state: TurnContext) -> dict[str, Any]:
         message = await local_answer.answer(state, engine.backend)
-        return {"response": message, "outbound_messages": None,
-                "trace": _trace(state, _event("local_answer"))}
+        return {
+            "response": message,
+            "outbound_messages": None,
+            "trace": _trace(state, _event("local_answer")),
+        }
 
     async def egress(state: TurnContext) -> dict[str, Any]:
         outbound = state.outbound_messages or state.raw_messages
         request = ProviderRequest(model=state.model or "sentinia", messages=outbound)
         response = await engine.provider.complete(request)
         message = Message(role="assistant", content=response.text)
-        return {"outbound_messages": outbound, "response": message,
-                "trace": _trace(state, _event("egress",
-                                              metrics={"completion_tokens": float(response.completion_tokens)}))}
+        return {
+            "outbound_messages": outbound,
+            "response": message,
+            "trace": _trace(
+                state,
+                _event("egress", metrics={"completion_tokens": float(response.completion_tokens)}),
+            ),
+        }
 
     def rehydrate(state: TurnContext) -> dict[str, Any]:
         text = state.response.content if state.response else ""
         # Scaffold: no decoy map yet (RAW/LOCAL). Vault populates this in Phase 3.
         new_text = rehydration.rehydrate(text, {})
-        return {"response": Message(role="assistant", content=new_text),
-                "trace": _trace(state, _event("rehydrate"))}
+        return {
+            "response": Message(role="assistant", content=new_text),
+            "trace": _trace(state, _event("rehydrate")),
+        }
 
     def aggregate(state: TurnContext) -> dict[str, Any]:
         text = state.response.content if state.response else ""
         merged = aggregation.aggregate(state, text)
-        return {"response": Message(role="assistant", content=merged),
-                "trace": _trace(state, _event("aggregate"))}
+        return {
+            "response": Message(role="assistant", content=merged),
+            "trace": _trace(state, _event("aggregate")),
+        }
 
     def ledger_commit(state: TurnContext) -> dict[str, Any]:
         # PHASE 2 of the two-phase ledger — reached only after a successful egress.
         ledger.commit(engine.store, state, engine.config.ledger)
-        return {"trace": _trace(state, _event("ledger_commit",
-                                              metrics={"bits_delta": state.bits_delta}))}
+        return {
+            "trace": _trace(
+                state, _event("ledger_commit", metrics={"bits_delta": state.bits_delta})
+            )
+        }
 
     def respond(state: TurnContext) -> dict[str, Any]:
         for event in state.trace:
@@ -126,8 +144,10 @@ def make_nodes(engine: Engine) -> dict[str, Node]:
         new_ctx = vault.substitute(
             state, generators=[], store=engine.store, user_key=engine.user_key
         )
-        return {"outbound_messages": new_ctx.outbound_messages,
-                "trace": _trace(state, _event("transform"))}
+        return {
+            "outbound_messages": new_ctx.outbound_messages,
+            "trace": _trace(state, _event("transform")),
+        }
 
     async def audit(state: TurnContext) -> dict[str, Any]:  # pragma: no cover
         verdict = await run_audit(
@@ -141,8 +161,10 @@ def make_nodes(engine: Engine) -> dict[str, Node]:
 
     def ledger_gate(state: TurnContext) -> dict[str, Any]:  # pragma: no cover
         projected = ledger.project_bits(state, engine.config.ledger)
-        return {"bits_delta": projected,
-                "trace": _trace(state, _event("ledger_gate", metrics={"projected_bits": projected}))}
+        return {
+            "bits_delta": projected,
+            "trace": _trace(state, _event("ledger_gate", metrics={"projected_bits": projected})),
+        }
 
     def abstract(state: TurnContext) -> dict[str, Any]:  # pragma: no cover
         raise NotImplementedError("ABSTRACT lane is a Phase-6 stub (lane disabled).")

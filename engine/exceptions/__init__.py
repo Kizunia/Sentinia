@@ -10,10 +10,10 @@ from engine.exceptions.errors import (
 )
 
 __all__ = [
-    "SentiniaError",
     "AuditFailedError",
     "BackendError",
     "BudgetExceededError",
     "CalibrationError",
+    "SentiniaError",
     "VaultError",
 ]

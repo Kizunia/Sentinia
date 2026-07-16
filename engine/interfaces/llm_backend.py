@@ -11,6 +11,9 @@ from abc import ABC, abstractmethod
 
 
 class BaseLLMBackend(ABC):
+    #: backend id, e.g. "mock" | "llamacpp".
+    name: str = "backend"
+
     @abstractmethod
     async def logprobs(self, prompt: str, top_k: int = 10) -> dict[str, float]:
         """Top-``k`` next-token logprobs for a single forward pass — the entire
@@ -18,9 +21,7 @@ class BaseLLMBackend(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def generate(
-        self, prompt: str, grammar: str | None = None, max_tokens: int = 256
-    ) -> str:
+    async def generate(self, prompt: str, grammar: str | None = None, max_tokens: int = 256) -> str:
         """Generate text, optionally constrained by a GBNF grammar (valid JSON for
         the sweep)."""
         raise NotImplementedError

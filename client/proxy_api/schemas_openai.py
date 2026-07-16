@@ -30,7 +30,7 @@ class ChatCompletionRequest(BaseModel):
     stream: bool = False
     temperature: float = 1.0
     max_tokens: int | None = None
-    user: str | None = None            # session identity (docs/fastapi/02-sessions.md)
+    user: str | None = None  # session identity (docs/fastapi/02-sessions.md)
 
 
 # --- non-streaming response ---

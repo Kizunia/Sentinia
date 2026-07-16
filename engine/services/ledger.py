@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from engine.config.loader import LedgerConfig
 from engine.interfaces.store import BaseEncryptedStore
-from engine.models.ledger import BudgetState, DisclosureRecord
+from engine.models.ledger import BudgetState, DisclosureRecord, DisclosureSource
 from engine.models.turn import Lane, TurnContext
 
 _TABLE = "disclosures"
@@ -61,12 +61,12 @@ def commit(store: BaseEncryptedStore, ctx: TurnContext, config: LedgerConfig) ->
     egress.** For LOCAL turns nothing crossed the wire, so nothing is recorded."""
     if not config.enabled or ctx.lane == Lane.LOCAL:
         return
-    source = "raw-lane" if ctx.lane == Lane.RAW else "decoy-residual"
+    source: DisclosureSource = "raw-lane" if ctx.lane == Lane.RAW else "decoy-residual"
     record = DisclosureRecord(
         provider=ctx.provider,
         session_id=ctx.session_id,
         turn=ctx.turn,
-        attribute="turn",              # TODO(A): per-attribute records
+        attribute="turn",  # TODO(A): per-attribute records
         granularity="turn",
         bits=ctx.bits_delta,
         source=source,

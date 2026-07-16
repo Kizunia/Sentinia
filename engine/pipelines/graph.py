@@ -29,7 +29,9 @@ def build_graph(engine: Engine):
     graph: StateGraph = StateGraph(TurnContext)
 
     for name, fn in nodes.items():
-        graph.add_node(name, fn)
+        # LangGraph's add_node overloads don't model our union node signature; the
+        # runtime accepts sync/async callables over the state schema fine.
+        graph.add_node(name, fn)  # type: ignore[call-overload]
 
     graph.add_edge(START, "ingest")
     graph.add_edge("ingest", "detect")

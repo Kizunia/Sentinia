@@ -71,7 +71,7 @@ def get_provider(name: str, settings: Settings) -> BaseCloudProvider:
         raise ValueError(f"unknown provider '{name}'")
     secret = settings.provider_key(name)
     key = secret.get_secret_value() if secret is not None else ""
-    return cls(api_key=key)  # type: ignore[call-arg]
+    return cls(api_key=key)
 
 
 def get_detectors(config: SentiniaConfig) -> list[BaseDetector]:
