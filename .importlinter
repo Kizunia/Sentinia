@@ -1,0 +1,57 @@
+# import-linter contracts — the architecture is self-defending, not convention.
+# Run: uv run lint-imports
+# Docs: docs/engineering/00-project-structure.md, docs/engineering/03-safety-invariants.md (#8)
+
+[importlinter]
+root_packages =
+    client
+    engine
+    shared
+# Required because the forbidden contract names external packages (httpx, provider
+# SDKs, ML libs) that services/interfaces/models must never import.
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Dependencies point downward (client -> pipelines -> services -> interfaces)
+type = layers
+layers =
+    client
+    engine.pipelines
+    engine.services
+    engine.interfaces
+
+[importlinter:contract:impl-below-interfaces]
+name = Implementations sit below the interfaces they satisfy
+type = layers
+layers =
+    engine.implementations
+    engine.interfaces
+
+[importlinter:contract:services-impl-independent]
+name = Services never import implementations (and vice versa)
+type = independence
+modules =
+    engine.services
+    engine.implementations
+
+[importlinter:contract:no-external-tech-in-core]
+name = External tech libraries live only in implementations (safety invariant #8)
+type = forbidden
+source_modules =
+    engine.services
+    engine.interfaces
+    engine.models
+forbidden_modules =
+    transformers
+    onnxruntime
+    torch
+    llama_cpp
+    openai
+    anthropic
+    groq
+    google
+    gliner
+    presidio_analyzer
+    pyahocorasick
+    keyring
+    httpx

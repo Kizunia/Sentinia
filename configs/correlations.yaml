@@ -1,0 +1,10 @@
+# Joint-disclosure caps for correlated attributes. Assuming independence would
+# over-count identification power in our favour; we deliberately don't. The joint
+# contribution of a correlated pair is capped at max(bits) + 0.5 * min(bits).
+# A stated, conservative heuristic — documented as such (docs/storage/02-ledger.md).
+
+correlations:
+  - attributes: [location, employment]
+    cap_rule: "max_plus_half_min"
+  - attributes: [location, health]
+    cap_rule: "max_plus_half_min"

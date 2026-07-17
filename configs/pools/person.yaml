@@ -1,0 +1,12 @@
+# Person-name decoy pool (culture-consistent). Placeholder sample — real curation is
+# scripts/build_pools.py (Phase 3). See docs/storage/01-vault.md.
+label: person
+values:
+  - Rahul
+  - Priya
+  - Arjun
+  - Neha
+  - Vikram
+  - Ananya
+  - Rohan
+  - Sneha

@@ -53,6 +53,11 @@ class TurnContext(BaseModel):
     audit: AuditVerdict | None = None
     bits_delta: float = 0.0
     trace: list[TraceEvent] = []
+    # pipeline-carried extensions (optional, defaulted — the sanctioned minor change):
+    model: str = ""                    # client-requested model, forwarded at egress
+    evidence: FusedEvidence | None = None   # fused detector evidence -> route input
+    response: Message | None = None    # final assistant message returned to the client
+    turn: int = 0                      # per-session turn index (for the ledger)
 
 # models/entities.py
 class DetectedEntity(BaseModel):

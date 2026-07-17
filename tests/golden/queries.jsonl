@@ -1,0 +1,15 @@
+{"query": "explain how B-trees work", "lane": "raw"}
+{"query": "what is the capital of France", "lane": "raw"}
+{"query": "write a python function to sort a list of 1000000 integers", "lane": "raw"}
+{"query": "summarize the theory of relativity in three sentences", "lane": "raw"}
+{"query": "how do I center a div in CSS", "lane": "raw"}
+{"query": "recommend a good sci-fi novel from the 1980s", "lane": "raw"}
+{"query": "reach me at alice@example.com to discuss the project", "lane": "decoy"}
+{"query": "my number is 9876543210 call after 6pm", "lane": "decoy"}
+{"query": "my PAN is ABCDE1234F for the KYC form", "lane": "decoy"}
+{"query": "transfer to IFSC HDFC0001234 tomorrow", "lane": "decoy"}
+{"query": "my aadhaar is 1234 5678 9012", "lane": "decoy"}
+{"query": "here is my key api_key = sk-ABCDEFGHIJKLMNOP1234567890", "lane": "local"}
+{"query": "my password: hunter2000000000 for the portal", "lane": "local"}
+{"query": "AWS creds AKIAIOSFODNN7EXAMPLE are attached", "lane": "local"}
+{"query": "github token ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", "lane": "local"}

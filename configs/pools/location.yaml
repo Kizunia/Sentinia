@@ -1,0 +1,12 @@
+# Location decoy pool — same constraint class (Indian tier-1/2 metros). Placeholder
+# sample; real pools are jurisdiction/cost-class matched (Phase 3, build_pools.py).
+label: location
+values:
+  - Nagpur
+  - Indore
+  - Surat
+  - Bhopal
+  - Nashik
+  - Vadodara
+  - Coimbatore
+  - Visakhapatnam

@@ -1,0 +1,114 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sentinia"
+version = "0.1.0"
+description = "Adversarially-audited privacy delegation layer for cloud LLM inference."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Sentinia Team" }]
+keywords = ["privacy", "llm", "proxy", "openai-compatible", "differential-disclosure"]
+
+# --- Runtime core (thin, keyless-runnable) ---------------------------------
+# Heavy ML/storage/provider libraries are deliberately NOT here. They belong to
+# the optional extras below and are imported ONLY inside engine/implementations/
+# (safety invariant #8). The mock provider/backend/store make the hello-world
+# path run with zero external services.
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "langgraph>=0.2.28",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",          # required by fastapi/starlette TestClient
+    "ruff>=0.5",
+    "black>=24.4",
+    "import-linter>=2.0",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+]
+# Not installed for the scaffold; declared so the dependency direction and the
+# eventual production install are documented. See docs/ml/ and docs/storage/.
+ml = [
+    # "onnxruntime>=1.18",
+    # "transformers>=4.42",
+    # "gliner>=0.2",
+    # "presidio-analyzer>=2.2",
+    # "pyahocorasick>=2.1",
+]
+providers = [
+    # "openai>=1.30",
+    # "google-generativeai>=0.7",
+    # "groq>=0.9",
+    # "anthropic>=0.30",
+]
+storage = [
+    # "sqlcipher3-binary>=0.5",
+    # "keyring>=25.0",
+]
+
+[project.scripts]
+sentiniactl = "client.cli.sentiniactl:main"
+sentinia-proxy = "client.proxy_api.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["client", "engine", "shared"]
+
+# --- uv --------------------------------------------------------------------
+[tool.uv]
+# `uv sync --extra dev` installs the dev toolchain. The interpreter is pinned to
+# 3.11 via the .python-version file at the repo root.
+package = true
+
+# --- Ruff (lint) -----------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["client", "engine", "shared", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = [
+    "B008",   # FastAPI uses function calls (Depends/Query) in argument defaults
+    "UP042",  # Lane is `class Lane(str, Enum)` by frozen-contract spec, not StrEnum
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"scripts/**" = ["T201"]  # print() is fine in offline scripts
+
+[tool.ruff.lint.isort]
+known-first-party = ["client", "engine", "shared"]
+
+# --- Black (format) --------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+# --- pytest ----------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra -q"
+filterwarnings = ["error::DeprecationWarning:engine.*"]
+
+# --- mypy ------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+packages = ["client", "engine", "shared"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+# Pragmatic for a scaffold with placeholder bodies; tighten per-plane as real
+# implementations land.
+check_untyped_defs = true
